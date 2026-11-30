@@ -13,15 +13,20 @@ from pydeseq2.ds import DeseqStats
 
 
 def runDESeq(adata, design, n_cpus=8,quiet=False):
+    """Fit pydeseq2 on `adata`. `design` is an `adata.obs` column or a list of
+    them; each is treated as categorical (an integer `replicate` included)."""
 
     inference = DefaultInference(n_cpus=n_cpus)
 
     print(f'\tcreating `dds` object...')
     
     factors = design if isinstance(design, list) else [design]
+    # pydeseq2 0.5+ fits numeric columns as continuous; keep design factors categorical
+    metadata = adata.obs.copy()
+    metadata[factors] = metadata[factors].astype(str)
     dds = DeseqDataSet(
         counts=adata.to_df().astype(int),
-        metadata=adata.obs,
+        metadata=metadata,
         design="~" + " + ".join(factors),  # compare samples based on the "condition"
         refit_cooks=True,
         inference=inference,
