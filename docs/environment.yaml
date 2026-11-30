@@ -3,15 +3,15 @@ channels:
   - anaconda
   - conda-forge
 dependencies:
-  - python==3.10
+  - python=3.10
   - scanpy
   - python-igraph
   - leidenalg
-  - pandas<2.0
+  - pandas<3
   - anndata
   - numpy
   - scipy
-  - matplotlib<3.7
+  - matplotlib
   - seaborn
   - bokeh
   - pyarrow
